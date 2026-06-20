@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///Users/naufal/Downloads/ops-console_2.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#06080C">
+<title>OPS — Naufal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./OPS — Naufal_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06080C; --bg2:#0B0F15; --surface:#0E141C; --surface2:#131B25;
+    --line:#1C2530; --line2:#27323F;
+    --cyan:#22E3FF; --cyan-dim:#0C7E93; --blue:#2E7DF6;
+    --txt:#E9EFF6; --txt2:#8A97A6; --txt3:#566472;
+    --amber:#FFB02E; --red:#FF5C6C; --good:#28E0B0;
+    --glow:0 0 0 1px rgba(34,227,255,.35), 0 0 18px -2px rgba(34,227,255,.45);
+    --disp:"Space Grotesk",sans-serif; --body:"Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  body{max-width:520px;margin:0 auto;padding:0 0 96px;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 60% at 100% 0%,rgba(46,125,246,.10),transparent 55%),radial-gradient(90% 50% at 0% 8%,rgba(34,227,255,.07),transparent 50%)}
+  .wrap{position:relative;z-index:1}
+
+  /* ---------- HEADER ---------- */
+  header{padding:22px 20px 14px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--cyan-dim);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 2.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .h-date{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;gap:12px}
+  .h-day{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1}
+  .h-sub{font-family:var(--mono);font-size:12px;color:var(--txt2);margin-top:6px}
+  .badge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap;text-transform:uppercase}
+  .badge.kantor{color:var(--blue);border-color:rgba(46,125,246,.4);background:rgba(46,125,246,.08)}
+  .badge.wfh{color:var(--cyan);border-color:rgba(34,227,255,.4);background:rgba(34,227,255,.08)}
+  .badge.rest{color:var(--txt2)}
+
+  /* day pills */
+  .pills{display:flex;gap:6px;margin-top:16px}
+  .pill{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;transition:.18s}
+  .pill .pd{font-family:var(--mono);font-size:11px;color:var(--txt3);letter-spacing:.05em}
+  .pill .pn{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--txt2);margin-top:2px}
+  .pill.active{border-color:var(--cyan);background:rgba(34,227,255,.07);box-shadow:0 0 14px -4px rgba(34,227,255,.5)}
+  .pill.active .pn{color:var(--cyan)}
+  .pill.today::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--amber);margin:3px auto 0}
+
+  /* ---------- PROGRESS RING ---------- */
+  .ring-row{display:flex;align-items:center;gap:16px;margin:18px 20px 4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+  .ring{position:relative;width:64px;height:64px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:15px}
+  .ring-info .rl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--txt3);text-transform:uppercase}
+  .ring-info .rv{font-family:var(--disp);font-size:15px;font-weight:600;margin-top:3px;color:var(--txt)}
+  .ring-info .rv b{color:var(--cyan)}
+
+  /* ---------- CONTENT COUNTER (signature) ---------- */
+  .counter{margin:14px 20px;padding:18px;border-radius:18px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line2)}
+  .counter::before{content:"";position:absolute;top:-40%;right:-10%;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(34,227,255,.18),transparent 70%);pointer-events:none}
+  .counter .clab{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--cyan-dim);text-transform:uppercase}
+  .counter .cnum{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;margin-top:8px;letter-spacing:-.02em}
+  .counter .cnum .of{color:var(--txt3);font-size:24px}
+  .counter .cnum .vt{font-size:15px;color:var(--txt2);margin-left:6px}
+  .cbar{height:7px;border-radius:99px;background:#0a1119;margin-top:14px;overflow:hidden;border:1px solid var(--line)}
+  .cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan-dim),var(--cyan));border-radius:99px;transition:width .4s cubic-bezier(.4,1.4,.5,1);box-shadow:0 0 10px rgba(34,227,255,.6)}
+  .csteps{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .step{flex:1;border:1px solid var(--line2);background:#0a1119;color:var(--txt);border-radius:12px;padding:11px 0;font-family:var(--mono);font-weight:700;font-size:16px;cursor:pointer;transition:.12s}
+  .step:active{transform:scale(.95);border-color:var(--cyan)}
+  .step.minus{color:var(--txt2)}
+  .ctar{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--txt2)}
+  .ctar input{width:54px;background:#0a1119;border:1px solid var(--line2);color:var(--cyan);font-family:var(--mono);font-weight:700;font-size:14px;text-align:center;border-radius:8px;padding:5px}
+
+  /* ---------- SECTION TITLE ---------- */
+  .sect{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--txt3);text-transform:uppercase;margin:26px 20px 12px;display:flex;align-items:center;gap:10px}
+  .sect::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{margin:0 20px;position:relative}
+  .row{display:flex;gap:14px;padding:13px 0;cursor:pointer;position:relative}
+  .spine{flex:none;width:34px;display:flex;flex-direction:column;align-items:center}
+  .node{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);margin-top:2px;transition:.2s;position:relative;z-index:2}
+  .line{flex:1;width:2px;background:var(--line);margin-top:2px}
+  .row:last-child .line{display:none}
+  .row.done .node{border-color:var(--cyan);background:var(--cyan);box-shadow:var(--glow)}
+  .row.done .node::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .body{flex:1;padding-bottom:2px}
+  .time{font-family:var(--mono);font-size:11px;color:var(--txt3);letter-spacing:.04em}
+  .task{font-family:var(--disp);font-weight:500;font-size:15.5px;margin-top:2px;transition:.2s}
+  .desc{font-size:12.5px;color:var(--txt2);margin-top:3px;line-height:1.4}
+  .row.done .task{color:var(--txt3);text-decoration:line-through;text-decoration-color:var(--cyan-dim)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:2px 7px;border-radius:6px;margin-left:7px;vertical-align:middle;text-transform:uppercase}
+  .tag.bonus{color:var(--amber);border:1px solid rgba(255,176,46,.4);background:rgba(255,176,46,.08)}
+  .tag.now{color:var(--cyan);border:1px solid var(--cyan);background:rgba(34,227,255,.1);animation:blink 2s infinite}
+  .row.active .node{border-color:var(--cyan);box-shadow:0 0 12px -2px rgba(34,227,255,.6)}
+
+  /* sport picker */
+  .sport-pick{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .sp{font-family:var(--mono);font-size:12px;font-weight:500;padding:8px 13px;border-radius:10px;border:1px solid var(--line2);background:#0a1119;color:var(--txt2);cursor:pointer;transition:.15s}
+  .sp:active{transform:scale(.95)}
+  .sp.on{color:var(--bg);background:var(--cyan);border-color:var(--cyan);font-weight:700;box-shadow:0 0 12px -3px rgba(34,227,255,.7)}
+  .sp.skip.on{background:var(--txt3);color:var(--bg);box-shadow:none}
+  .sport-focus{font-family:var(--mono);font-size:11.5px;color:var(--cyan);margin-top:8px;letter-spacing:.04em}
+
+  /* ---------- PENDING ---------- */
+  .pend-wrap{margin:0 20px}
+  .pend-add{display:flex;gap:8px;margin-bottom:12px}
+  .pend-add input[type=text]{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line2);color:var(--txt);border-radius:12px;padding:12px 14px;font-family:var(--body);font-size:14px}
+  .pend-add input[type=date]{background:var(--surface);border:1px solid var(--line2);color:var(--txt2);border-radius:12px;padding:11px;font-family:var(--mono);font-size:12px;width:128px}
+  .pend-add input::placeholder{color:var(--txt3)}
+  .add-btn{flex:none;width:46px;border-radius:12px;border:1px solid var(--cyan);background:rgba(34,227,255,.12);color:var(--cyan);font-size:22px;font-weight:700;cursor:pointer;transition:.15s}
+  .add-btn:active{transform:scale(.92)}
+  .pend{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+  .pcheck{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none;cursor:pointer;transition:.18s;position:relative}
+  .pend.done .pcheck{background:var(--cyan);border-color:var(--cyan)}
+  .pend.done .pcheck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .pinfo{flex:1;min-width:0}
+  .ptext{font-size:14.5px;font-family:var(--disp);font-weight:500;word-break:break-word}
+  .pend.done .ptext{color:var(--txt3);text-decoration:line-through}
+  .pmeta{font-family:var(--mono);font-size:10.5px;margin-top:3px;color:var(--txt3);letter-spacing:.04em}
+  .chip{display:inline-block;padding:2px 7px;border-radius:6px;font-weight:700}
+  .chip.over{color:var(--red);background:rgba(255,92,108,.1);border:1px solid rgba(255,92,108,.4)}
+  .chip.soon{color:var(--amber);background:rgba(255,176,46,.1);border:1px solid rgba(255,176,46,.4)}
+  .pdel{flex:none;color:var(--txt3);background:none;border:none;font-size:18px;cursor:pointer;padding:4px}
+  .empty{text-align:center;color:var(--txt3);font-family:var(--mono);font-size:12px;padding:18px;border:1px dashed var(--line2);border-radius:14px;letter-spacing:.04em}
+
+  /* ---------- REST / REVIEW ---------- */
+  .rest-hero{margin:18px 20px;padding:26px 20px;border-radius:18px;text-align:center;background:var(--surface);border:1px solid var(--line)}
+  .rest-hero .rt{font-family:var(--disp);font-weight:700;font-size:22px}
+  .rest-hero .rd{color:var(--txt2);font-size:13.5px;margin-top:6px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
+  .stat .sl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--txt3);text-transform:uppercase}
+  .stat .sv{font-family:var(--mono);font-weight:700;font-size:26px;margin-top:8px}
+  .stat .sv small{font-size:14px;color:var(--txt3)}
+  .stat .sbar{height:5px;background:#0a1119;border-radius:99px;margin-top:9px;overflow:hidden}
+  .stat .sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan-dim),var(--cyan));transition:width .5s}
+
+  .weekbars{display:flex;gap:6px;align-items:flex-end;margin:14px 20px 0;height:84px}
+  .wb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .wb .col{width:100%;background:var(--surface2);border-radius:6px 6px 3px 3px;min-height:4px;transition:height .5s;border:1px solid var(--line)}
+  .wb .col.f{background:linear-gradient(180deg,var(--cyan),var(--cyan-dim));border-color:transparent;box-shadow:0 0 10px -3px rgba(34,227,255,.6)}
+  .wb .wl{font-family:var(--mono);font-size:10px;color:var(--txt3)}
+
+  .review-field{margin:14px 20px 0}
+  .review-field label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .review-field.miss label{color:var(--red)}
+  .review-field.win label{color:var(--good)}
+  .review-field textarea{width:100%;background:var(--surface);border:1px solid var(--line2);color:var(--txt);border-radius:14px;padding:13px;font-family:var(--body);font-size:14px;resize:vertical;min-height:62px}
+
+  .hist-week{margin:0 20px 12px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+  .hist-week .hr{display:flex;justify-content:space-between;align-items:center}
+  .hist-week .hw{font-family:var(--mono);font-size:12px;color:var(--txt2)}
+  .hist-week .hp{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--cyan)}
+  .hist-week .hq{font-size:13px;margin-top:9px;color:var(--txt)}
+  .hist-week .hq b{font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+  .hist-week .hq.m b{color:var(--red)} .hist-week .hq.w b{color:var(--good)}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;display:flex;
+    background:rgba(8,11,16,.86);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:20}
+  nav button{flex:1;background:none;border:none;color:var(--txt3);padding:11px 0 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:.15s}
+  nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+  nav button.on{color:var(--cyan)}
+  .view{display:none;animation:fade .25s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .save-flag{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--cyan);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:700;padding:8px 16px;border-radius:99px;opacity:0;transition:.3s;z-index:30;letter-spacing:.06em;pointer-events:none}
+  .save-flag.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- COACH ---------- */
+  .status{margin:18px 20px;padding:16px 18px;border-radius:16px;border:1px solid var(--line2);display:flex;align-items:center;gap:14px}
+  .status .sdot{width:11px;height:11px;border-radius:50%;flex:none}
+  .status .stx{flex:1}
+  .status .stt{font-family:var(--disp);font-weight:700;font-size:17px}
+  .status .ssub{font-family:var(--mono);font-size:11px;color:var(--txt2);margin-top:3px;letter-spacing:.04em}
+  .status.ontrack{background:rgba(40,224,176,.07);border-color:rgba(40,224,176,.35)} .status.ontrack .sdot{background:var(--good);box-shadow:0 0 10px var(--good)} .status.ontrack .stt{color:var(--good)}
+  .status.mid{background:rgba(255,176,46,.07);border-color:rgba(255,176,46,.35)} .status.mid .sdot{background:var(--amber);box-shadow:0 0 10px var(--amber)} .status.mid .stt{color:var(--amber)}
+  .status.low{background:rgba(255,92,108,.07);border-color:rgba(255,92,108,.35)} .status.low .sdot{background:var(--red);box-shadow:0 0 10px var(--red)} .status.low .stt{color:var(--red)}
+  .chart-card{margin:0 20px;padding:16px 14px 10px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+  .chart-card .ct{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--txt3);text-transform:uppercase;margin-bottom:4px;padding:0 4px}
+  .chart-card svg{width:100%;height:auto;display:block;touch-action:manipulation}
+  .chart-readout{font-family:var(--mono);font-size:12px;color:var(--cyan);min-height:16px;padding:8px 4px 0;letter-spacing:.03em}
+  .chart-legend{display:flex;gap:16px;padding:6px 4px 0;font-family:var(--mono);font-size:10px;color:var(--txt3)}
+  .chart-legend span{display:flex;align-items:center;gap:5px}
+  .chart-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .trend2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 20px 0}
+  .trend{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .trend .tl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--txt3);text-transform:uppercase}
+  .trend .tv{font-family:var(--mono);font-weight:700;font-size:24px;margin-top:6px}
+  .trend .td{font-family:var(--mono);font-size:11px;margin-top:4px}
+  .trend .td.up{color:var(--good)} .trend .td.down{color:var(--red)} .trend .td.flat{color:var(--txt2)}
+  .insight{display:flex;gap:12px;margin:0 20px 9px;padding:13px 15px;background:var(--surface);border:1px solid var(--line);border-radius:14px;border-left-width:3px}
+  .insight.good{border-left-color:var(--good)} .insight.warn{border-left-color:var(--amber)} .insight.info{border-left-color:var(--blue)} .insight.bad{border-left-color:var(--red)}
+  .insight .ico{font-weight:700;flex:none;font-size:15px;line-height:1.4}
+  .insight.good .ico{color:var(--good)} .insight.warn .ico{color:var(--amber)} .insight.info .ico{color:var(--blue)} .insight.bad .ico{color:var(--red)}
+  .insight .it{font-size:13.5px;line-height:1.5}
+  .insight .it b{color:var(--cyan);font-family:var(--mono);font-weight:700}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ VIEW: HARI INI ============ -->
+  <section class="view on" id="v-day">
+    <header>
+      <div class="eyebrow"><span class="dot"></span> OPS CONSOLE — @MNFAAL_</div>
+      <div class="h-date">
+        <div>
+          <div class="h-day" id="dayName">Sabtu</div>
+          <div class="h-sub" id="dayDate">20 Jun 2026</div>
+        </div>
+        <div class="badge wfh" id="dayBadge">WFH</div>
+      </div>
+      <div class="pills" id="pills"><div class="pill" data-d="2026-06-15"><div class="pd">Sen</div><div class="pn">15</div></div><div class="pill" data-d="2026-06-16"><div class="pd">Sel</div><div class="pn">16</div></div><div class="pill" data-d="2026-06-17"><div class="pd">Rab</div><div class="pn">17</div></div><div class="pill" data-d="2026-06-18"><div class="pd">Kam</div><div class="pn">18</div></div><div class="pill" data-d="2026-06-19"><div class="pd">Jum</div><div class="pn">19</div></div><div class="pill active today" data-d="2026-06-20"><div class="pd">Sab</div><div class="pn">20</div></div><div class="pill" data-d="2026-06-21"><div class="pd">Min</div><div class="pn">21</div></div></div>
+    </header>
+
+    <div class="ring-row" id="ringRow" style="display: flex;">
+      <div class="ring">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="27" stroke="#142029" stroke-width="6" fill="none"></circle>
+          <circle id="ringFill" cx="32" cy="32" r="27" stroke="var(--cyan)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" style="transition: stroke-dashoffset 0.5s; stroke-dashoffset: 101.76;"></circle>
+        </svg>
+        <div class="pct" id="ringPct">40%</div>
+      </div>
+      <div class="ring-info">
+        <div class="rl">Progress hari ini</div>
+        <div class="rv" id="ringTxt"><b>4</b> / 10 slot kelar</div>
+      </div>
+    </div>
+
+    <div id="dayContent"><div class="counter"><div class="clab">Produksi konten — VT hari ini</div><div class="cnum"><span id="cNum">0</span><span class="of"> / 100</span><span class="vt">VT</span></div><div class="cbar"><i style="width:0%"></i></div><div class="csteps"><button class="step minus" data-prod="-5">−5</button><button class="step minus" data-prod="-1">−1</button><button class="step" data-prod="1">+1</button><button class="step" data-prod="5">+5</button></div><div class="ctar"><span>Goal konten / hari WFH</span><span>reach goal → <input type="number" id="tgInput" value="100" min="5" max="200"></span></div></div><div class="sect">Jadwal hari WFH</div><div class="timeline"><div class="row done" data-k="wake"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">06.00–07.00</div><div class="task">Bangun &amp; mandi</div></div></div><div class="row done" data-k="drive"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">07.00–08.00</div><div class="task">Cek Drive Dave</div></div></div><div class="row done" data-k="prod"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">08.00–12.00</div><div class="task">Produksi konten — sesi utama</div><div class="desc">±4 jam, lebih longgar — ga harus ngegas tiap hari</div></div></div><div class="row done" data-k="riset"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">12.00–13.00</div><div class="task">Riset hot item Marco</div><div class="desc">Kalodata / TikTok Shop trending / Affiliate Center</div></div></div><div class="row" data-k="meal1"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">13.00–14.00</div><div class="task">Makan pertama</div></div></div><div class="row" data-k="ai"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">14.00–15.00</div><div class="task">Belajar AI</div><div class="desc">Slot utama — otak masih fresh</div></div></div><div class="row active" data-k="buffer"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">15.00–17.00 <span class="tag now">now</span></div><div class="task">Longgar / kerjaan pending</div><div class="desc">Santai, revisi Marco, atau lanjut konten kalo mau</div></div></div><div class="row" data-k="dinner"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">18.00–19.00</div><div class="task">Masak + makan malam</div></div></div><div class="row" data-k="sport" data-sport="1"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">19.30–20.30</div><div class="task">Olahraga</div><div class="sport-pick" data-sportpick="1"><div class="sp" data-sp="gym">Gym</div><div class="sp" data-sp="basket">Basket</div><div class="sp" data-sp="lainnya">Lainnya</div><div class="sp skip" data-sp="skip">Skip</div></div></div></div><div class="row" data-k="kerkun"><div class="spine"><div class="node"></div><div class="line"></div></div><div class="body"><div class="time">20.30–21.30</div><div class="task">Nautin keranjang kuning</div></div></div></div><div class="sect">Tugas mendadak</div><div class="pend-wrap" id="pendWrap"><div class="pend-add"><input type="text" id="pTxt" placeholder="Tugas dadakan yang baru kepikiran…"><input type="date" id="pDate"><button class="add-btn" id="pAdd">+</button></div><div class="empty">Belum ada tugas mendadak. Yang muncul tiba-tiba di otak, taro di sini biar ga ketelen rutinitas.</div></div></div>
+  </section>
+
+  <!-- ============ VIEW: REVIEW ============ -->
+  <section class="view" id="v-review">
+    <header>
+      <div class="eyebrow"><span class="dot"></span> WEEKLY REVIEW</div>
+      <div class="h-date"><div><div class="h-day">Review</div><div class="h-sub" id="rvRange">—</div></div></div>
+    </header>
+    <div class="sect">Completion minggu ini</div>
+    <div class="grid2" id="rvStats"></div>
+    <div class="sect">Konsistensi per hari</div>
+    <div class="weekbars" id="rvBars"></div>
+    <div class="sect">Catatan jujur</div>
+    <div class="review-field miss"><label>1 hal yang paling miss</label><textarea id="rvMiss" placeholder="Apa yang paling kerasa bolong minggu ini? kenapa?"></textarea></div>
+    <div class="review-field win"><label>1 win minggu ini</label><textarea id="rvWin" placeholder="Satu hal yang patut lo apresiasi ke diri sendiri."></textarea></div>
+  </section>
+
+  <!-- ============ VIEW: RIWAYAT ============ -->
+  <section class="view" id="v-hist">
+    <header>
+      <div class="eyebrow"><span class="dot"></span> RIWAYAT</div>
+      <div class="h-date"><div><div class="h-day">Riwayat</div><div class="h-sub">14 hari terakhir + review tersimpan</div></div></div>
+    </header>
+    <div class="sect">14 hari terakhir</div>
+    <div class="weekbars" id="histStrip" style="height:96px"></div>
+    <div class="sect">Review tersimpan</div>
+    <div id="histWeeks"></div>
+  </section>
+
+  <!-- ============ VIEW: COACH ============ -->
+  <section class="view" id="v-coach">
+    <header>
+      <div class="eyebrow"><span class="dot"></span> COACH — PERFORMA</div>
+      <div class="h-date"><div><div class="h-day">Coach</div><div class="h-sub">Baca pola lo, kasih saran</div></div></div>
+    </header>
+    <div id="coachStatus"></div>
+    <div class="sect">Produktivitas 14 hari</div>
+    <div class="chart-card">
+      <div class="ct">% slot kelar per hari</div>
+      <div id="coachChart"></div>
+      <div class="chart-legend"><span><i style="background:var(--cyan)"></i>WFH</span><span><i style="background:var(--blue)"></i>Kantor</span></div>
+      <div class="chart-readout" id="coachReadout">Tap titik di grafik buat liat detail harinya.</div>
+    </div>
+    <div class="trend2" id="coachTrend"></div>
+    <div class="sect">Catatan coach</div>
+    <div id="coachInsights"></div>
+  </section>
+
+</div>
+
+<div class="save-flag" id="saveFlag">TERSIMPAN</div>
+
+<nav>
+  <button class="on" data-v="day"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Hari Ini</button>
+  <button data-v="coach"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.4L20 11l-5.6 2.6L12 19l-2.4-5.4L4 11l5.6-2.6z"></path></svg>Coach</button>
+  <button data-v="review"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M7 14l3-4 3 2 4-6"></path></svg>Review</button>
+  <button data-v="hist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Riwayat</button>
+</nav>
+
+<script>
+/* ================= STORAGE (safe wrapper, in-memory fallback) ================= */
+var MEM={}, OK=true;
+try{var t="__t";localStorage.setItem(t,"1");localStorage.removeItem(t);}catch(e){OK=false;}
+function sGet(k){try{if(OK){var v=localStorage.getItem(k);return v==null?null:JSON.parse(v);}}catch(e){}return MEM[k]!=null?MEM[k]:null;}
+function sSet(k,v){MEM[k]=v;try{if(OK)localStorage.setItem(k,JSON.stringify(v));}catch(e){}flag();}
+
+/* ================= DATE HELPERS ================= */
+var DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var SHORT=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fromYmd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function mondayOf(d){var x=new Date(d);var w=x.getDay();var diff=(w===0?-6:1-w);x.setDate(x.getDate()+diff);x.setHours(0,0,0,0);return x;}
+function weekKey(d){return "W"+ymd(mondayOf(d));}
+function fmtNice(d){return DAYS[d.getDay()]+", "+d.getDate()+" "+["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][d.getMonth()]+" "+d.getFullYear();}
+
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+var sel=ymd(TODAY);
+
+/* ================= SCHEDULE TEMPLATES ================= */
+var GYM={1:"Push — chest, shoulder, triceps",2:"Pull — back, biceps",3:"Legs — quads, hamstring, glutes",4:"Push (variasi angle)",5:"Pull (variasi angle)",6:"Core + full body ringan"};
+function dayType(d){var w=d.getDay();if(w===0)return"rest";if(w===1||w===2||w===4)return"kantor";return"wfh";}
+
+function schedule(d){
+  var w=d.getDay(), type=dayType(d);
+  if(type==="kantor")return[
+    {k:"wake",t:"06.00–07.00",s:360,e:420,task:"Bangun & mandi"},
+    {k:"drive",t:"07.00–08.00",s:420,e:480,task:"Cek Drive Dave + prepare upload Marco"},
+    {k:"upload",t:"08.00–10.00",s:480,e:600,task:"Upload konten @lebihcakep.marco",desc:"SOP harian dari Drive Dave — teliti caption & numbering"},
+    {k:"office",t:"10.00–14.00",s:600,e:840,task:"Kerja kantor"},
+    {k:"meal1",t:"14.00–14.30",s:840,e:870,task:"Balik apart + makan pertama"},
+    {k:"free",t:"14.30–17.30",s:870,e:1050,task:"Longgar / kerjaan pending",desc:"Santai, revisi Marco, atau hal yang ketunda"},
+    {k:"dinner",t:"18.00–19.00",s:1080,e:1140,task:"Masak + makan malam"},
+    {k:"sport",t:"19.30–20.30",s:1170,e:1230,task:"Olahraga",sport:true},
+    {k:"kerkun",t:"20.30–21.30",s:1230,e:1290,task:"Nautin keranjang kuning",desc:"Link produk TikTok Shop ke konten yang udah final"},
+    {k:"ai",t:"21.30–22.00",s:1290,e:1320,task:"Belajar AI",bonus:true,desc:"Kalo udah ngelag, skip — jangan dipaksa"}
+  ];
+  if(type==="wfh"){
+    var riset = (w===5) ? "Analisis performa @mnfaal_" : "Riset hot item Marco";
+    var rdesc = (w===5) ? "Views, engagement, mana yang nendang mana flat" : "Kalodata / TikTok Shop trending / Affiliate Center";
+    return[
+      {k:"wake",t:"06.00–07.00",s:360,e:420,task:"Bangun & mandi"},
+      {k:"drive",t:"07.00–08.00",s:420,e:480,task:"Cek Drive Dave"},
+      {k:"prod",t:"08.00–12.00",s:480,e:720,task:"Produksi konten — sesi utama",desc:"±4 jam, lebih longgar — ga harus ngegas tiap hari"},
+      {k:"riset",t:"12.00–13.00",s:720,e:780,task:riset,desc:rdesc},
+      {k:"meal1",t:"13.00–14.00",s:780,e:840,task:"Makan pertama"},
+      {k:"ai",t:"14.00–15.00",s:840,e:900,task:"Belajar AI",desc:"Slot utama — otak masih fresh"},
+      {k:"buffer",t:"15.00–17.00",s:900,e:1020,task:"Longgar / kerjaan pending",desc:"Santai, revisi Marco, atau lanjut konten kalo mau"},
+      {k:"dinner",t:"18.00–19.00",s:1080,e:1140,task:"Masak + makan malam"},
+      {k:"sport",t:"19.30–20.30",s:1170,e:1230,task:"Olahraga",sport:true},
+      {k:"kerkun",t:"20.30–21.30",s:1230,e:1290,task:"Nautin keranjang kuning"}
+    ];
+  }
+  return[]; // rest
+}
+
+/* ================= DAY STATE ================= */
+function dayData(date){var k="day_"+date;var d=sGet(k);if(!d)d={checks:{},produced:0,sport:null};if(!d.checks)d.checks={};return d;}
+function saveDay(date,d){sSet("day_"+date,d);}
+function target(date){var v=sGet("target_"+weekKey(fromYmd(date)));return v==null?100:v;}
+function setTarget(date,v){sSet("target_"+weekKey(fromYmd(date)),v);}
+
+/* completion: count non-bonus checkable rows; sport counts if not skip/null */
+function dayStats(date){
+  var d=fromYmd(date), type=dayType(d);
+  if(type==="rest")return{done:0,total:0,pct:0};
+  var sc=schedule(d), dd=dayData(date), done=0, total=0;
+  sc.forEach(function(r){
+    if(r.bonus)return;
+    total++;
+    if(r.sport){ if(dd.sport&&dd.sport!=="skip")done++; }
+    else if(dd.checks[r.k])done++;
+  });
+  return{done:done,total:total,pct:total?Math.round(done/total*100):0};
+}
+
+/* ================= RENDER: DAY ================= */
+function renderPills(){
+  var mon=mondayOf(fromYmd(sel)),html="";
+  for(var i=0;i<7;i++){var d=addDays(mon,i),ds=ymd(d);
+    html+='<div class="pill'+(ds===sel?' active':'')+(ds===ymd(TODAY)?' today':'')+'" data-d="'+ds+'">'+
+      '<div class="pd">'+SHORT[d.getDay()]+'</div><div class="pn">'+d.getDate()+'</div></div>';}
+  document.getElementById("pills").innerHTML=html;
+}
+
+function renderDay(){
+  renderPills();
+  var d=fromYmd(sel), type=dayType(d), dd=dayData(sel);
+  document.getElementById("dayName").textContent=DAYS[d.getDay()];
+  document.getElementById("dayDate").textContent=fmtNice(d).split(", ")[1];
+  var badge=document.getElementById("dayBadge");
+  badge.className="badge "+type;
+  badge.textContent= type==="kantor"?"Kantor":type==="wfh"?"WFH":"Rest Day";
+
+  var box=document.getElementById("dayContent");
+  var ring=document.getElementById("ringRow");
+
+  if(type==="rest"){
+    ring.style.display="none";
+    box.innerHTML=
+      '<div class="rest-hero"><div class="rt">Hari istirahat 🛌</div>'+
+      '<div class="rd">Ga ada target wajib. Recovery itu bagian dari progress — biar minggu depan tetep kuat. Sempetin Weekly Review sore kalo lagi mood.</div></div>'+
+      '<div class="sect">Tugas mendadak</div><div class="pend-wrap" id="pendWrap"></div>';
+    renderPending();
+    setRing(0,0,0);
+    return;
+  }
+  ring.style.display="flex";
+
+  // content counter (signature) — WFH only; hari kantor fokus upload Marco doang
+  var html="";
+  if(type==="wfh"){
+    var tg=target(sel), prod=dd.produced||0, cp=Math.min(100,Math.round(prod/tg*100));
+    html+='<div class="counter">'+
+      '<div class="clab">Produksi konten — VT hari ini</div>'+
+      '<div class="cnum"><span id="cNum">'+prod+'</span><span class="of"> / '+tg+'</span><span class="vt">VT</span></div>'+
+      '<div class="cbar"><i style="width:'+cp+'%"></i></div>'+
+      '<div class="csteps">'+
+        '<button class="step minus" data-prod="-5">−5</button>'+
+        '<button class="step minus" data-prod="-1">−1</button>'+
+        '<button class="step" data-prod="1">+1</button>'+
+        '<button class="step" data-prod="5">+5</button>'+
+      '</div>'+
+      '<div class="ctar"><span>Goal konten / hari WFH</span>'+
+        '<span>reach goal → <input type="number" id="tgInput" value="'+tg+'" min="5" max="200"></span></div>'+
+      '</div>';
+  }
+
+  // timeline
+  html+='<div class="sect">Jadwal '+(type==="kantor"?"hari kantor":"hari WFH")+'</div><div class="timeline">';
+  var nowMin=(new Date()).getHours()*60+(new Date()).getMinutes();
+  var isToday=(sel===ymd(TODAY));
+  schedule(d).forEach(function(r){
+    var done = r.sport ? (dd.sport&&dd.sport!=="skip") : !!dd.checks[r.k];
+    var active = isToday && nowMin>=r.s && nowMin<r.e;
+    html+='<div class="row'+(done?' done':'')+(active?' active':'')+'" data-k="'+r.k+'"'+(r.sport?' data-sport="1"':'')+'>'+
+      '<div class="spine"><div class="node"></div><div class="line"></div></div>'+
+      '<div class="body"><div class="time">'+r.t+(active?' <span class="tag now">now</span>':'')+'</div>'+
+      '<div class="task">'+r.task+(r.bonus?' <span class="tag bonus">bonus</span>':'')+'</div>'+
+      (r.desc?'<div class="desc">'+r.desc+'</div>':'');
+    if(r.sport){
+      var foc=GYM[d.getDay()]||"Full body";
+      var c=dd.sport;
+      html+='<div class="sport-pick" data-sportpick="1">'+
+        '<div class="sp'+(c==="gym"?' on':'')+'" data-sp="gym">Gym</div>'+
+        '<div class="sp'+(c==="basket"?' on':'')+'" data-sp="basket">Basket</div>'+
+        '<div class="sp'+(c==="lainnya"?' on':'')+'" data-sp="lainnya">Lainnya</div>'+
+        '<div class="sp skip'+(c==="skip"?' on':'')+'" data-sp="skip">Skip</div></div>'+
+        (c==="gym"?'<div class="sport-focus">▸ Fokus hari ini: '+foc+' · cardio incline 12 min, speed 4</div>':'');
+    }
+    html+='</div></div>';
+  });
+  html+='</div>';
+
+  html+='<div class="sect">Tugas mendadak</div><div class="pend-wrap" id="pendWrap"></div>';
+  box.innerHTML=html;
+  renderPending();
+
+  var st=dayStats(sel);
+  setRing(st.pct,st.done,st.total);
+}
+
+function setRing(pct,done,total){
+  var off=169.6*(1-pct/100);
+  document.getElementById("ringFill").style.strokeDashoffset=off;
+  document.getElementById("ringPct").textContent=pct+"%";
+  document.getElementById("ringTxt").innerHTML="<b>"+done+"</b> / "+total+" slot kelar";
+}
+
+/* ================= PENDING (global list) ================= */
+function pendList(){return sGet("pending")||[];}
+function savePend(l){sSet("pending",l);}
+function renderPending(){
+  var wrap=document.getElementById("pendWrap");if(!wrap)return;
+  var l=pendList();
+  var html='<div class="pend-add">'+
+    '<input type="text" id="pTxt" placeholder="Tugas dadakan yang baru kepikiran…">'+
+    '<input type="date" id="pDate">'+
+    '<button class="add-btn" id="pAdd">+</button></div>';
+  if(!l.length){html+='<div class="empty">Belum ada tugas mendadak. Yang muncul tiba-tiba di otak, taro di sini biar ga ketelen rutinitas.</div>';}
+  else{
+    l.sort(function(a,b){return (a.done-b.done)||((a.deadline||"9999")>(b.deadline||"9999")?1:-1);});
+    l.forEach(function(p){
+      var chip="";
+      if(p.deadline){var dl=fromYmd(p.deadline);var diff=Math.round((dl-TODAY)/86400000);
+        if(!p.done&&diff<0)chip='<span class="chip over">lewat '+(-diff)+'h</span>';
+        else if(!p.done&&diff===0)chip='<span class="chip soon">hari ini</span>';
+        else if(!p.done&&diff<=2)chip='<span class="chip soon">'+diff+'h lagi</span>';
+        else chip=fmtNice(dl).split(", ")[1];
+      }
+      html+='<div class="pend'+(p.done?' done':'')+'" data-id="'+p.id+'">'+
+        '<div class="pcheck" data-pcheck="1"></div>'+
+        '<div class="pinfo"><div class="ptext">'+esc(p.text)+'</div>'+
+        (p.deadline?'<div class="pmeta">⚑ '+chip+'</div>':'')+'</div>'+
+        '<button class="pdel" data-pdel="1">×</button></div>';
+    });
+  }
+  wrap.innerHTML=html;
+}
+function esc(s){return (s+"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* ================= REVIEW ================= */
+function renderReview(){
+  var mon=mondayOf(fromYmd(sel)), sun=addDays(mon,6);
+  document.getElementById("rvRange").textContent=fmtNice(mon).split(", ")[1]+" — "+fmtNice(sun).split(", ")[1];
+  var hit=0,workDays=0,wfhDays=0,sportD=0,aiD=0,kerkunD=0,sumPct=0,cnt=0,bars="";
+  for(var i=0;i<7;i++){var d=addDays(mon,i),ds=ymd(d),type=dayType(d);
+    var st=dayStats(ds); var pct = type==="rest"?-1:st.pct;
+    if(type!=="rest"){workDays++;cnt++;sumPct+=st.pct;
+      var dd=dayData(ds);
+      if(type==="wfh"){wfhDays++;if((dd.produced||0)>=target(ds))hit++;}
+      if(dd.sport&&dd.sport!=="skip")sportD++;
+      if(dd.checks.ai)aiD++;
+      if(dd.checks.kerkun)kerkunD++;
+    }
+    bars+='<div class="wb"><div class="col'+(pct>=70?' f':'')+'" style="height:'+(pct<0?6:Math.max(6,pct))+'%"></div><div class="wl">'+SHORT[d.getDay()][0]+'</div></div>';
+  }
+  var p=pendList(),pdone=0,pover=0;
+  p.forEach(function(x){if(x.done)pdone++;else if(x.deadline&&fromYmd(x.deadline)<TODAY)pover++;});
+  var avg=cnt?Math.round(sumPct/cnt):0;
+
+  document.getElementById("rvBars").innerHTML=bars;
+  document.getElementById("rvStats").innerHTML=
+    statCard("Konten hit target",hit,wfhDays,hit/Math.max(1,wfhDays)*100)+
+    statCard("Olahraga",sportD,6,sportD/6*100)+
+    statCard("Belajar AI",aiD,workDays,aiD/Math.max(1,workDays)*100)+
+    statCard("Nautin kerkun",kerkunD,workDays,kerkunD/Math.max(1,workDays)*100)+
+    statCard("Rata-rata harian",avg,100,avg,"%")+
+    statCard("Pending kelar",pdone,pdone+pover+(p.length-pdone-pover),p.length?pdone/p.length*100:0);
+
+  var r=sGet("review_"+weekKey(fromYmd(sel)))||{};
+  document.getElementById("rvMiss").value=r.miss||"";
+  document.getElementById("rvWin").value=r.win||"";
+}
+function statCard(label,v,max,pct,unit){
+  return '<div class="stat"><div class="sl">'+label+'</div>'+
+    '<div class="sv">'+v+(unit?unit:'')+(unit?'':' <small>/ '+max+'</small>')+'</div>'+
+    '<div class="sbar"><i style="width:'+Math.min(100,Math.round(pct))+'%"></i></div></div>';
+}
+
+/* ================= HISTORY ================= */
+function renderHist(){
+  var strip="";
+  for(var i=13;i>=0;i--){var d=addDays(TODAY,-i),ds=ymd(d),type=dayType(d);
+    var pct=type==="rest"?-1:dayStats(ds).pct;
+    strip+='<div class="wb"><div class="col'+(pct>=70?' f':'')+'" style="height:'+(pct<0?6:Math.max(6,pct))+'%"></div><div class="wl">'+d.getDate()+'</div></div>';
+  }
+  document.getElementById("histStrip").innerHTML=strip;
+
+  // saved reviews
+  var weeks=[],seen={};
+  try{for(var j=0;j<localStorage.length;j++){var key=localStorage.key(j);if(key&&key.indexOf("review_W")===0)weeks.push(key.slice(7));}}catch(e){}
+  for(var k in MEM){if(k.indexOf("review_W")===0&&weeks.indexOf(k.slice(7))<0)weeks.push(k.slice(7));}
+  weeks=weeks.filter(function(x){return !seen[x]&&(seen[x]=1);}).sort().reverse();
+  var box=document.getElementById("histWeeks");
+  if(!weeks.length){box.innerHTML='<div class="empty" style="margin:0 20px">Belum ada review tersimpan. Isi Weekly Review tiap Minggu, nanti numpuk di sini jadi jejak konsistensi lo.</div>';return;}
+  var html="";
+  weeks.forEach(function(wk){
+    var r=sGet("review_"+wk)||{};if(!r.miss&&!r.win)return;
+    var mon=fromYmd(wk.replace("W","")),sun=addDays(mon,6);
+    // avg pct that week
+    var sum=0,c=0;for(var i=0;i<7;i++){var d=addDays(mon,i);if(dayType(d)!=="rest"){sum+=dayStats(ymd(d)).pct;c++;}}
+    var avg=c?Math.round(sum/c):0;
+    html+='<div class="hist-week"><div class="hr"><div class="hw">'+fmtNice(mon).split(", ")[1].replace(/ \d{4}/,'')+' — '+fmtNice(sun).split(", ")[1]+'</div><div class="hp">'+avg+'%</div></div>'+
+      (r.miss?'<div class="hq m"><b>MISS</b> · '+esc(r.miss)+'</div>':'')+
+      (r.win?'<div class="hq w"><b>WIN</b> · '+esc(r.win)+'</div>':'')+'</div>';
+  });
+  box.innerHTML=html||'<div class="empty" style="margin:0 20px">Belum ada review terisi.</div>';
+}
+
+/* ================= COACH ================= */
+function weekAgg(mon){
+  var sum=0,c=0,touched=0,hit=0,wfh=0,sportD=0,aiDone=0,aiTot=0,kerkunMiss=0;
+  for(var i=0;i<7;i++){var d=addDays(mon,i),ds=ymd(d),type=dayType(d);
+    if(type==="rest")continue;
+    var st=dayStats(ds),dd=dayData(ds);
+    var anyCheck=Object.keys(dd.checks).some(function(k){return dd.checks[k];});
+    if((dd.produced>0)||dd.sport||anyCheck)touched++;
+    sum+=st.pct;c++;
+    if(type==="wfh"){wfh++;aiTot++;if((dd.produced||0)>=target(ds))hit++;if(dd.checks.ai)aiDone++;}
+    if(dd.sport&&dd.sport!=="skip")sportD++;
+    if(!dd.checks.kerkun)kerkunMiss++;
+  }
+  return{avg:c?Math.round(sum/c):0,touched:touched,hit:hit,wfh:wfh,sportD:sportD,aiDone:aiDone,aiTot:aiTot,kerkunMiss:kerkunMiss};
+}
+
+function drawChart(){
+  var W=320,H=132,padL=6,padR=6,padT=8,padB=18,n=14;
+  var pts=[];
+  for(var i=n-1;i>=0;i--){var d=addDays(TODAY,-i),ds=ymd(d),type=dayType(d);
+    pts.push({d:d,ds:ds,type:type,pct:type==="rest"?null:dayStats(ds).pct});}
+  var plotW=W-padL-padR,plotH=H-padT-padB,gap=plotW/(n-1);
+  var xx=function(idx){return padL+idx*gap;};
+  var yy=function(v){return padT+plotH*(1-v/100);};
+  var dPath="",area="",first=true,lastX=null;
+  pts.forEach(function(p,idx){if(p.pct==null)return;var x=xx(idx),y=yy(p.pct);
+    if(first){dPath="M"+x+" "+y;area="M"+x+" "+(padT+plotH)+" L"+x+" "+y;first=false;}
+    else{dPath+=" L"+x+" "+y;area+=" L"+x+" "+y;}lastX=x;});
+  if(lastX!=null)area+=" L"+lastX+" "+(padT+plotH)+" Z";
+  var grid="";[0,50,100].forEach(function(g){var y=yy(g);grid+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#152027" stroke-width="1"/>';});
+  var dots="",taps="";
+  pts.forEach(function(p,idx){var x=xx(idx);
+    if(p.pct!=null){var y=yy(p.pct),col=p.type==="wfh"?"#22E3FF":"#2E7DF6";
+      dots+='<circle cx="'+x+'" cy="'+y+'" r="3.3" fill="'+col+'"/>';}
+    taps+='<rect class="tap" data-idx="'+idx+'" x="'+(x-gap/2)+'" y="0" width="'+gap+'" height="'+H+'" fill="transparent"/>';});
+  var xlab="";pts.forEach(function(p,idx){if(idx%2===0)xlab+='<text x="'+xx(idx)+'" y="'+(H-5)+'" fill="#566472" font-size="8" font-family="monospace" text-anchor="middle">'+p.d.getDate()+'</text>';});
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+
+    '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,227,255,.28)"/><stop offset="1" stop-color="rgba(34,227,255,0)"/></linearGradient></defs>'+
+    grid+(area?'<path d="'+area+'" fill="url(#ag)"/>':'')+
+    (dPath?'<path d="'+dPath+'" fill="none" stroke="#22E3FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>':'')+
+    dots+xlab+taps+'</svg>';
+  document.getElementById("coachChart").innerHTML=svg;
+  window.__chartPts=pts;
+}
+
+function ins(type,ico,txt){return '<div class="insight '+type+'"><div class="ico">'+ico+'</div><div class="it">'+txt+'</div></div>';}
+function buildInsights(tw,lw){
+  if(!tw.touched)return '<div class="empty" style="margin:0 20px">Belum ada data minggu ini. Centang slot lo beberapa hari, nanti catatan coach muncul di sini.</div>';
+  var out=[];
+  if(lw.touched){var dl=tw.avg-lw.avg;
+    if(dl>=5)out.push(ins("good","▲","Produktivitas lo <b>naik "+dl+"%</b> dari minggu lalu. Momentum bagus — jaga ritmenya."));
+    else if(dl<=-5)out.push(ins("warn","▼","Turun <b>"+(-dl)+"%</b> dari minggu lalu. Sesekali wajar, tapi worth dicek: ada yang berubah di rutinitas?"));
+    else out.push(ins("info","→","Performa stabil dari minggu lalu (~"+tw.avg+"%). Konsisten itu bagus — kalo mau growth, dorong 1 area aja."));
+  }
+  if(tw.wfh>0){
+    if(tw.hit===tw.wfh)out.push(ins("good","✓","Hit goal 100 VT di <b>semua "+tw.wfh+" hari WFH</b>. Solid — ini level yang lo mau pertahanin."));
+    else if(tw.hit===0)out.push(ins("bad","!","Belum ada hari WFH yang nyentuh 100 VT minggu ini. Kalo 100 kerasa berat konsisten, mending turunin goal sementara ke angka yang beneran bisa lo hit — biar streak-nya kebangun dulu, baru naikin."));
+    else out.push(ins("warn","~","Hit 100 VT <b>"+tw.hit+" dari "+tw.wfh+"</b> hari WFH. Coba bandingin: apa beda hari yang hit sama yang nggak?"));
+  }
+  if(tw.sportD>=5)out.push(ins("good","✓","Olahraga <b>"+tw.sportD+" hari</b> minggu ini. Konsistensi gerak lo on point."));
+  else if(tw.sportD<=2)out.push(ins("warn","~","Olahraga baru <b>"+tw.sportD+" hari</b>. Buat goal recomposition lo, konsistensi gerak lebih ngefek dari intensitas sesekali."));
+  if(tw.aiTot>0&&tw.aiDone<tw.aiTot)out.push(ins("warn","~","Belajar AI ke-skip <b>"+(tw.aiTot-tw.aiDone)+"x</b> di slot WFH. Ini yang paling sering lo korbanin pas padet — kalo serius naik skill, lindungin slot ini."));
+  else if(tw.aiTot>0)out.push(ins("good","✓","Belajar AI jalan terus di hari WFH. Mantap, ini investasi jangka panjang."));
+  if(tw.kerkunMiss>=2)out.push(ins("bad","!","Nautin keranjang kuning bolong <b>"+tw.kerkunMiss+" hari</b>. Riskan — produk ga ke-link pas konten naik = potensi komisi ilang. Prioritasin walau capek."));
+  var p=pendList(),over=0;p.forEach(function(x){if(!x.done&&x.deadline&&fromYmd(x.deadline)<TODAY)over++;});
+  if(over>0)out.push(ins("bad","!","Ada <b>"+over+" tugas mendadak lewat deadline</b>. Cek lagi di Hari Ini — beresin atau geser deadline-nya."));
+  out.push(ins("info","★","Saran minggu ini: pilih <b>1 area</b> paling lemah di atas, fokusin itu doang. Benerin semua sekaligus malah bikin overwhelmed — lo udah ngerasain itu."));
+  return out.join("");
+}
+
+function renderCoach(){
+  var mon=mondayOf(TODAY),lastMon=addDays(mon,-7);
+  var tw=weekAgg(mon),lw=weekAgg(lastMon);
+  var sE=document.getElementById("coachStatus");
+  if(!tw.touched){sE.className="status";sE.innerHTML='<div class="sdot" style="background:var(--txt3)"></div><div class="stx"><div class="stt" style="color:var(--txt2)">Belum cukup data</div><div class="ssub">Jalanin beberapa hari dulu, nanti gw baca polanya.</div></div>';}
+  else{var cls=tw.avg>=70?"ontrack":tw.avg>=40?"mid":"low",lbl=tw.avg>=70?"ON TRACK":tw.avg>=40?"PERLU DIGAS":"LAGI TURUN";
+    sE.className="status "+cls;sE.innerHTML='<div class="sdot"></div><div class="stx"><div class="stt">'+lbl+'</div><div class="ssub">Rata-rata '+tw.avg+'% slot kelar minggu ini</div></div>';}
+  drawChart();
+  var dTxt,dCls;
+  if(!lw.touched){dTxt="data minggu lalu kosong";dCls="flat";}
+  else{var dl=tw.avg-lw.avg;dTxt=(dl>0?"▲ +"+dl:dl<0?"▼ "+dl:"= 0")+"% vs minggu lalu";dCls=dl>3?"up":dl<-3?"down":"flat";}
+  document.getElementById("coachTrend").innerHTML=
+    '<div class="trend"><div class="tl">Rata-rata minggu ini</div><div class="tv">'+tw.avg+'%</div><div class="td '+dCls+'">'+dTxt+'</div></div>'+
+    '<div class="trend"><div class="tl">Hit 100 VT</div><div class="tv">'+tw.hit+'<span style="color:var(--txt3);font-size:15px"> / '+tw.wfh+'</span></div><div class="td flat">hari WFH</div></div>';
+  document.getElementById("coachInsights").innerHTML=buildInsights(tw,lw);
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  // pills
+  var pill=t.closest&&t.closest(".pill");if(pill){sel=pill.dataset.d;renderDay();return;}
+  // timeline row toggle
+  var row=t.closest&&t.closest(".row");
+  if(row&&!t.closest(".sport-pick")){
+    var dd=dayData(sel);
+    if(row.dataset.sport){} // sport handled below
+    else{var k=row.dataset.k;dd.checks[k]=!dd.checks[k];saveDay(sel,dd);renderDay();}
+    return;
+  }
+  // sport pick
+  var sp=t.closest&&t.closest(".sp");if(sp){var dd2=dayData(sel);var v=sp.dataset.sp;dd2.sport=(dd2.sport===v?null:v);saveDay(sel,dd2);renderDay();return;}
+  // content steppers
+  if(t.dataset&&t.dataset.prod){var dd3=dayData(sel);dd3.produced=Math.max(0,(dd3.produced||0)+(+t.dataset.prod));saveDay(sel,dd3);
+    document.getElementById("cNum").textContent=dd3.produced;
+    var tg=target(sel);document.querySelector(".cbar i").style.width=Math.min(100,Math.round(dd3.produced/tg*100))+"%";return;}
+  // pending add
+  if(t.id==="pAdd"){var txt=document.getElementById("pTxt").value.trim();if(!txt)return;
+    var dl=document.getElementById("pDate").value;var l=pendList();
+    l.push({id:Date.now(),text:txt,deadline:dl||null,done:false});savePend(l);renderPending();return;}
+  // pending check
+  if(t.dataset&&t.dataset.pcheck){var pe=t.closest(".pend"),id=+pe.dataset.id,l2=pendList();
+    l2.forEach(function(x){if(x.id===id)x.done=!x.done;});savePend(l2);renderPending();return;}
+  // pending delete
+  if(t.dataset&&t.dataset.pdel){var pe2=t.closest(".pend"),id2=+pe2.dataset.id;savePend(pendList().filter(function(x){return x.id!==id2;}));renderPending();return;}
+  // chart tap
+  var tap=t.closest&&t.closest(".tap");if(tap){var idx=+tap.dataset.idx,p=(window.__chartPts||[])[idx];
+    var ro=document.getElementById("coachReadout");
+    if(p&&ro)ro.textContent=SHORT[p.d.getDay()]+" "+p.d.getDate()+" — "+(p.pct==null?"rest day":p.pct+"% kelar"+(p.type==="wfh"?" · "+(dayData(p.ds).produced||0)+" VT":""));
+    return;}
+  // nav
+  var nb=t.closest&&t.closest("nav button");if(nb){switchView(nb.dataset.v,nb);return;}
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="tgInput"){var v=Math.max(5,Math.min(120,+e.target.value||45));setTarget(sel,v);renderDay();}
+});
+document.addEventListener("input",function(e){
+  if(e.target.id==="rvMiss"||e.target.id==="rvWin"){
+    var r=sGet("review_"+weekKey(fromYmd(sel)))||{};
+    r.miss=document.getElementById("rvMiss").value;r.win=document.getElementById("rvWin").value;
+    sSet("review_"+weekKey(fromYmd(sel)),r);
+  }
+});
+
+function switchView(v,btn){
+  document.querySelectorAll(".view").forEach(function(s){s.classList.remove("on");});
+  document.getElementById("v-"+v).classList.add("on");
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.remove("on");});
+  btn.classList.add("on");
+  if(v==="review")renderReview();
+  if(v==="hist")renderHist();
+  if(v==="coach")renderCoach();
+  window.scrollTo(0,0);
+}
+
+/* save flash */
+var ft;function flag(){var f=document.getElementById("saveFlag");if(!f)return;f.classList.add("show");clearTimeout(ft);ft=setTimeout(function(){f.classList.remove("show");},900);}
+
+/* init */
+renderDay();
+</script>
+
+
+</body></html>
